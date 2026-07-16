@@ -160,4 +160,8 @@ notebooks/            # Model training + LangGraph prototyping
 ## Author
 
 **Essa Insham** — AI Engineer, Abu Dhabi, UAE
+<<<<<<< HEAD
 [GitHub](https://github.com/essainsham17) · [LinkedIn](https://www.linkedin.com/in/essa-insham) · essainsham17@gmail.com
+=======
+[GitHub](https://github.com/essainsham17) · [LinkedIn](https://www.linkedin.com/in/essa-insham) · essainsham17@gmail.com
+>>>>>>> 3fb9600 (updated sync for readme push)
