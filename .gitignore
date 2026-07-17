@@ -13,4 +13,6 @@ __pycache__/
 # Mac OS files
 .DS_Store
 
-.ipynb_checkpoints/chroma_db/
+.ipynb_checkpoints
+/chroma_db
+**/.ipynb_checkpoints/

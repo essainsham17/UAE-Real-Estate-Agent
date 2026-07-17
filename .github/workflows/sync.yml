@@ -1,4 +1,4 @@
-name: Sync to Hugging Face Hub
+name: Sync to Hugging Face Space
 
 on:
   push:
@@ -8,16 +8,18 @@ on:
 jobs:
   sync-to-hub:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4.2.2
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          # We keep lfs: false because the CLI upload will handle large files 
-          # via the HF Hub API directly, bypassing the need for git-lfs tracking.
-          lfs: True
-          
-      - name: Install Hugging Face Hub with XET support
-        run: pip install -U "huggingface_hub[hf_xet]"
+          fetch-depth: 1
+          lfs: true
+
+      - name: Install Git LFS
+        run: |
+          git lfs install
+          git lfs pull
 
       - name: Push to Hugging Face
         env:
@@ -25,5 +27,15 @@ jobs:
         run: |
           git config --global user.email "essainsham17@gmail.com"
           git config --global user.name "Essa Insham"
-          git remote add space https://essainsham:$HF_TOKEN@huggingface.co/spaces/essainsham/UAE-Real-Estate-Agent
-          git push --force space main 
+
+          # Vector store is generated at runtime — never ship it
+          rm -rf chroma_db
+
+          # Build a single-commit snapshot: no history, no old binary blobs
+          git checkout --orphan hf-deploy
+          git add -A
+          git commit -m "Deploy from GitHub: ${GITHUB_SHA::7}"
+
+          git push --force \
+            "https://essainsham:$HF_TOKEN@huggingface.co/spaces/essainsham/UAE-Real-Estate-Agent" \
+            hf-deploy:main
