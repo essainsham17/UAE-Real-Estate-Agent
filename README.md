@@ -1,3 +1,14 @@
+---
+title: UAE Real Estate Advisory Agent
+emoji: 🏘️
+colorFrom: blue
+colorTo: green
+sdk: streamlit
+sdk_version: 1.39.0
+app_file: app.py
+pinned: false
+---
+
 # 🏘️ Intelligent UAE Real Estate Advisory Agent
 
 An agentic AI advisor for the UAE rental market. Ask it about a property in plain English — it works out what you're asking, extracts the details, tells you what's missing, predicts the rent, and answers legal questions grounded in UAE property law.
