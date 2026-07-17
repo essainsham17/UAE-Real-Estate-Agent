@@ -18,7 +18,7 @@ Most LLM chatbots guess when they don't have enough information. This one doesn'
 - **Live market research** — Tavily web search for questions that need current data
 - **Financial breakdown** — monthly/annual rent, security deposit, agent commission
 - **Multi-turn memory** — the conversation holds state across turns
-
+ 
 ---
 
 ## Architecture
