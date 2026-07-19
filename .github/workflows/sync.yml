@@ -28,10 +28,7 @@ jobs:
           git config --global user.email "essainsham17@gmail.com"
           git config --global user.name "Essa Insham"
 
-          # Vector store is generated at runtime — never ship it
-          rm -rf chroma_db
-
-          # Build a single-commit snapshot: no history, no old binary blobs
+          # Build a single-commit snapshot (no history, keeps repo light)
           git checkout --orphan hf-deploy
           git add -A
           git commit -m "Deploy from GitHub: ${GITHUB_SHA::7}"
