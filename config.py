@@ -32,7 +32,7 @@ primary_llm=ChatGroq(
 fallback_llm=ChatGroq(
     model='openai/gpt-oss-20b', temperature=0
     )
-llm=primary_llm.with_fallback([fallback_llm])
+llm=primary_llm.with_fallbacks([fallback_llm])
 vectorstore=Chroma(persist_directory="./chroma_db", embedding_function=embed)
 retriever=vectorstore.as_retriever(search_kwargs={"k":3})
 
