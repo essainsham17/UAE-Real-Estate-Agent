@@ -26,9 +26,13 @@ search_tool=TavilySearch(
 )
 embed=HuggingFaceEndpointEmbeddings(model='sentence-transformers/all-MiniLM-L6-v2',
                                    huggingfacehub_api_token=embed_api)
-llm=ChatGroq(
-    model='llama-3.3-70b-versatile', temperature=0
+primary_llm=ChatGroq(
+    model='openai/gpt-oss-120b', temperature=0
     )
+fallback_llm=ChatGroq(
+    model='openai/gpt-oss-20b', temperature=0
+    )
+llm=primary_llm.with_fallback([fallback_llm])
 vectorstore=Chroma(persist_directory="./chroma_db", embedding_function=embed)
 retriever=vectorstore.as_retriever(search_kwargs={"k":3})
 
